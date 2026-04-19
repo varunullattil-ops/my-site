@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TribeTable — Logo Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,300;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:      #F7F0E6;
+      --sand:       #E9D9C3;
+      --parchment:  #EDE3D4;
+      --terracotta: #B8622A;
+      --gold:       #D4A84B;
+      --espresso:   #2A1608;
+      --mid:        #8C7358;
+    }
+
+    body {
+      font-family: 'DM Sans', system-ui, sans-serif;
+      background: #F0E8DA;
+      color: var(--espresso);
+      padding: 60px 40px 80px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Page header ── */
+    .page-header {
+      text-align: center;
+      margin-bottom: 72px;
+    }
+
+    .page-eyebrow {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 12px;
+    }
+
+    .page-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.6rem;
+      font-weight: 400;
+      color: var(--espresso);
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .page-sub {
+      font-size: 13px;
+      color: var(--mid);
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Logo section ── */
+    .logo-section {
+      max-width: 1100px;
+      margin: 0 auto 80px;
+    }
+
+    .logo-section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--sand);
+    }
+
+    .logo-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .logo-title {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--espresso);
+    }
+
+    .logo-desc {
+      font-size: 12px;
+      color: var(--mid);
+      margin-left: auto;
+      letter-spacing: 0.02em;
+    }
+
+    /* ── Preview grid ── */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3px;
+    }
+
+    .preview-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 64px 40px 40px;
+      min-height: 240px;
+      position: relative;
+    }
+
+    .preview-cell--light {
+      background: #FDFAF5;
+      border: 1px solid var(--sand);
+    }
+
+    .preview-cell--dark {
+      background: var(--espresso);
+    }
+
+    .preview-cell--light-alt {
+      background: var(--parchment);
+      border: 1px solid var(--sand);
+    }
+
+    .preview-cell--mid {
+      background: #3D2010;
+    }
+
+    .cell-label {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .preview-cell--light    .cell-label,
+    .preview-cell--light-alt .cell-label { color: #B0A090; }
+    .preview-cell--dark     .cell-label,
+    .preview-cell--mid      .cell-label  { color: rgba(247,240,230,0.3); }
+
+    /* ── SVG sizing ── */
+    .logo-v1 {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+    }
+
+    .logo-v2 {
+      width: 100%;
+      max-width: 220px;
+      height: auto;
+    }
+
+    /* ── Size variants row ── */
+    .sizes-row {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      padding: 32px 40px;
+      background: #FDFAF5;
+      border: 1px solid var(--sand);
+      border-top: none;
+      flex-wrap: wrap;
+    }
+
+    .sizes-label {
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #B0A090;
+      flex-shrink: 0;
+      min-width: 60px;
+    }
+
+    /* ── Notes ── */
+    .notes {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .note-card {
+      background: #FDFAF5;
+      border: 1px solid var(--sand);
+      padding: 28px 32px;
+    }
+
+    .note-title {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 12px;
+    }
+
+    .note-body {
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--mid);
+    }
+
+    .note-body strong {
+      color: var(--espresso);
+      font-weight: 500;
+    }
+
+    hr.divider {
+      border: none;
+      border-top: 1px solid var(--sand);
+      margin: 72px auto;
+      max-width: 1100px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Page header ── -->
+  <div class="page-header">
+    <p class="page-eyebrow">Brand Identity</p>
+    <h1 class="page-title">TribeTable — Logo Options</h1>
+    <p class="page-sub">Both logos on light and dark backgrounds · Cormorant Garamond + DM Sans · Gold &amp; Terracotta palette</p>
+  </div>
+
+  <!-- ════════════════════════════════════
+       LOGO 1 — Icon Mark + Wordmark
+  ════════════════════════════════════ -->
+  <div class="logo-section">
+    <div class="logo-section-header">
+      <span class="logo-num">01.</span>
+      <span class="logo-title">Mark + Wordmark</span>
+      <span class="logo-desc">Icon (gathering table) · Cormorant Garamond serif wordmark · "Dubai Meetups" descriptor</span>
+    </div>
+
+    <div class="preview-grid">
+
+      <!-- Light background — default colors -->
+      <div class="preview-cell preview-cell--light">
+        <span class="cell-label">White background</span>
+        <!-- Logo V1 inline — default (dark text) -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 64" class="logo-v1" role="img" aria-label="TribeTable">
+          <defs><style>
+            @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&display=swap');
+            .l1-ring  { fill: none; stroke: #D9C9B2; stroke-width: 0.8; }
+            .l1-table { fill: #D4A84B; }
+            .l1-seat  { fill: #B8622A; }
+            .l1-word  { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 400; }
+            .l1-main  { fill: #2A1608; }
+            .l1-gold  { fill: #D4A84B; }
+            .l1-sub   { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 10px; font-weight: 400; letter-spacing: 0.22em; fill: #8C7358; }
+          </style></defs>
+          <g transform="translate(32,32)">
+            <circle r="28" class="l1-ring"/>
+            <circle r="11.5" class="l1-table"/>
+            <circle r="11.5" fill="none" stroke="#C8881A" stroke-width="0.5"/>
+            <circle cx="0"      cy="-21"   r="3.6" class="l1-seat"/>
+            <circle cx="18.19"  cy="-10.5" r="3.6" class="l1-seat"/>
+            <circle cx="18.19"  cy="10.5"  r="3.6" class="l1-seat"/>
+            <circle cx="0"      cy="21"    r="3.6" class="l1-seat"/>
+            <circle cx="-18.19" cy="10.5"  r="3.6" class="l1-seat"/>
+            <circle cx="-18.19" cy="-10.5" r="3.6" class="l1-seat"/>
+          </g>
+          <text x="78" y="41" class="l1-word l1-main">Tribe<tspan class="l1-gold">T</tspan>able</text>
+          <text x="79" y="55" class="l1-sub">DUBAI MEETUPS</text>
+        </svg>
+      </div>
+
+      <!-- Dark background — cream text -->
+      <div class="preview-cell preview-cell--dark">
+        <span class="cell-label">Dark background</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 64" class="logo-v1" role="img" aria-label="TribeTable">
+          <defs><style>
+            .l1d-ring  { fill: none; stroke: rgba(255,255,255,0.12); stroke-width: 0.8; }
+            .l1d-table { fill: #D4A84B; }
+            .l1d-seat  { fill: #B8622A; }
+            .l1d-word  { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 400; }
+            .l1d-main  { fill: #F7F0E6; }
+            .l1d-gold  { fill: #D4A84B; }
+            .l1d-sub   { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 10px; font-weight: 400; letter-spacing: 0.22em; fill: rgba(247,240,230,0.42); }
+          </style></defs>
+          <g transform="translate(32,32)">
+            <circle r="28" class="l1d-ring"/>
+            <circle r="11.5" class="l1d-table"/>
+            <circle r="11.5" fill="none" stroke="#C8881A" stroke-width="0.5"/>
+            <circle cx="0"      cy="-21"   r="3.6" class="l1d-seat"/>
+            <circle cx="18.19"  cy="-10.5" r="3.6" class="l1d-seat"/>
+            <circle cx="18.19"  cy="10.5"  r="3.6" class="l1d-seat"/>
+            <circle cx="0"      cy="21"    r="3.6" class="l1d-seat"/>
+            <circle cx="-18.19" cy="10.5"  r="3.6" class="l1d-seat"/>
+            <circle cx="-18.19" cy="-10.5" r="3.6" class="l1d-seat"/>
+          </g>
+          <text x="78" y="41" class="l1d-word l1d-main">Tribe<tspan class="l1d-gold">T</tspan>able</text>
+          <text x="79" y="55" class="l1d-sub">DUBAI MEETUPS</text>
+        </svg>
+      </div>
+
+      <!-- Parchment background -->
+      <div class="preview-cell preview-cell--light-alt">
+        <span class="cell-label">Parchment background</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 64" class="logo-v1" role="img" aria-label="TribeTable">
+          <defs><style>
+            .l1p-ring  { fill: none; stroke: #C8B89A; stroke-width: 0.8; }
+            .l1p-table { fill: #D4A84B; }
+            .l1p-seat  { fill: #B8622A; }
+            .l1p-word  { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 400; }
+            .l1p-main  { fill: #2A1608; }
+            .l1p-gold  { fill: #D4A84B; }
+            .l1p-sub   { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 10px; font-weight: 400; letter-spacing: 0.22em; fill: #8C7358; }
+          </style></defs>
+          <g transform="translate(32,32)">
+            <circle r="28" class="l1p-ring"/>
+            <circle r="11.5" class="l1p-table"/>
+            <circle r="11.5" fill="none" stroke="#C8881A" stroke-width="0.5"/>
+            <circle cx="0"      cy="-21"   r="3.6" class="l1p-seat"/>
+            <circle cx="18.19"  cy="-10.5" r="3.6" class="l1p-seat"/>
+            <circle cx="18.19"  cy="10.5"  r="3.6" class="l1p-seat"/>
+            <circle cx="0"      cy="21"    r="3.6" class="l1p-seat"/>
+            <circle cx="-18.19" cy="10.5"  r="3.6" class="l1p-seat"/>
+            <circle cx="-18.19" cy="-10.5" r="3.6" class="l1p-seat"/>
+          </g>
+          <text x="78" y="41" class="l1p-word l1p-main">Tribe<tspan class="l1p-gold">T</tspan>able</text>
+          <text x="79" y="55" class="l1p-sub">DUBAI MEETUPS</text>
+        </svg>
+      </div>
+
+      <!-- Mid-dark (bark) -->
+      <div class="preview-cell preview-cell--mid">
+        <span class="cell-label">Mid-dark background</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 64" class="logo-v1" role="img" aria-label="TribeTable">
+          <defs><style>
+            .l1m-ring  { fill: none; stroke: rgba(255,255,255,0.1); stroke-width: 0.8; }
+            .l1m-table { fill: #D4A84B; }
+            .l1m-seat  { fill: #C97040; }
+            .l1m-word  { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 400; }
+            .l1m-main  { fill: #F7F0E6; }
+            .l1m-gold  { fill: #D4A84B; }
+            .l1m-sub   { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 10px; font-weight: 400; letter-spacing: 0.22em; fill: rgba(247,240,230,0.38); }
+          </style></defs>
+          <g transform="translate(32,32)">
+            <circle r="28" class="l1m-ring"/>
+            <circle r="11.5" class="l1m-table"/>
+            <circle r="11.5" fill="none" stroke="#C8881A" stroke-width="0.5"/>
+            <circle cx="0"      cy="-21"   r="3.6" class="l1m-seat"/>
+            <circle cx="18.19"  cy="-10.5" r="3.6" class="l1m-seat"/>
+            <circle cx="18.19"  cy="10.5"  r="3.6" class="l1m-seat"/>
+            <circle cx="0"      cy="21"    r="3.6" class="l1m-seat"/>
+            <circle cx="-18.19" cy="10.5"  r="3.6" class="l1m-seat"/>
+            <circle cx="-18.19" cy="-10.5" r="3.6" class="l1m-seat"/>
+          </g>
+          <text x="78" y="41" class="l1m-word l1m-main">Tribe<tspan class="l1m-gold">T</tspan>able</text>
+          <text x="79" y="55" class="l1m-sub">DUBAI MEETUPS</text>
+        </svg>
+      </div>
+
+    </div><!-- /preview-grid -->
+
+    <!-- Size variants -->
+    <div class="sizes-row">
+      <span class="sizes-label">Scale</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 64" width="200" height="48" role="presentation">
+        <defs><style>
+          .ls-ring  { fill: none; stroke: #D9C9B2; stroke-width: 0.8; }
+          .ls-table { fill: #D4A84B; }
+          .ls-seat  { fill: #B8622A; }
+          .ls-word  { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; font-weight: 400; }
+          .ls-main  { fill: #2A1608; }
+          .ls-gold  { fill: #D4A84B; }
+          .ls-sub   { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 10px; letter-spacing: 0.22em; fill: #8C7358; }
+        </style></defs>
+        <g transform="translate(32,32)">
+          <circle r="28" class="ls-ring"/><circle r="11.5" class="ls-table"/><circle r="11.5" fill="none" stroke="#C8881A" stroke-width="0.5"/>
+          <circle cx="0" cy="-21" r="3.6" class="ls-seat"/><circle cx="18.19" cy="-10.5" r="3.6" class="ls-seat"/>
+          <circle cx="18.19" cy="10.5" r="3.6" class="ls-seat"/><circle cx="0" cy="21" r="3.6" class="ls-seat"/>
+          <circle cx="-18.19" cy="10.5" r="3.6" class="ls-seat"/><circle cx="-18.19" cy="-10.5" r="3.6" class="ls-seat"/>
+        </g>
+        <text x="78" y="41" class="ls-word ls-main">Tribe<tspan class="ls-gold">T</tspan>able</text>
+        <text x="79" y="55" class="ls-sub">DUBAI MEETUPS</text>
+      </svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 64" width="140" height="34" role="presentation">
+        <defs><style>
+          .lss-ring  { fill: none; stroke: #D9C9B2; stroke-width: 0.8; }
+          .lss-table { fill: #D4A84B; }
+          .lss-seat  { fill: #B8622A; }
+          .lss-word  { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 30px; }
+          .lss-main  { fill: #2A1608; }
+          .lss-gold  { fill: #D4A84B; }
+          .lss-sub   { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 10px; letter-spacing: 0.22em; fill: #8C7358; }
+        </style></defs>
+        <g transform="translate(32,32)">
+          <circle r="28" class="lss-ring"/><circle r="11.5" class="lss-table"/>
+          <circle cx="0" cy="-21" r="3.6" class="lss-seat"/><circle cx="18.19" cy="-10.5" r="3.6" class="lss-seat"/>
+          <circle cx="18.19" cy="10.5" r="3.6" class="lss-seat"/><circle cx="0" cy="21" r="3.6" class="lss-seat"/>
+          <circle cx="-18.19" cy="10.5" r="3.6" class="lss-seat"/><circle cx="-18.19" cy="-10.5" r="3.6" class="lss-seat"/>
+        </g>
+        <text x="78" y="41" class="lss-word lss-main">Tribe<tspan class="lss-gold">T</tspan>able</text>
+        <text x="79" y="55" class="lss-sub">DUBAI MEETUPS</text>
+      </svg>
+      <!-- Icon-only -->
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="48" height="48" role="presentation">
+        <defs><style>
+          .ico-ring  { fill: none; stroke: #D9C9B2; stroke-width: 1; }
+          .ico-table { fill: #D4A84B; }
+          .ico-seat  { fill: #B8622A; }
+        </style></defs>
+        <g transform="translate(32,32)">
+          <circle r="29" class="ico-ring"/><circle r="12" class="ico-table"/>
+          <circle cx="0" cy="-21" r="3.8" class="ico-seat"/><circle cx="18.19" cy="-10.5" r="3.8" class="ico-seat"/>
+          <circle cx="18.19" cy="10.5" r="3.8" class="ico-seat"/><circle cx="0" cy="21" r="3.8" class="ico-seat"/>
+          <circle cx="-18.19" cy="10.5" r="3.8" class="ico-seat"/><circle cx="-18.19" cy="-10.5" r="3.8" class="ico-seat"/>
+        </g>
+      </svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="32" height="32" role="presentation">
+        <defs><style>
+          .ico2-table { fill: #D4A84B; }
+          .ico2-seat  { fill: #B8622A; }
+        </style></defs>
+        <g transform="translate(32,32)">
+          <circle r="12" class="ico2-table"/>
+          <circle cx="0" cy="-21" r="3.8" class="ico2-seat"/><circle cx="18.19" cy="-10.5" r="3.8" class="ico2-seat"/>
+          <circle cx="18.19" cy="10.5" r="3.8" class="ico2-seat"/><circle cx="0" cy="21" r="3.8" class="ico2-seat"/>
+          <circle cx="-18.19" cy="10.5" r="3.8" class="ico2-seat"/><circle cx="-18.19" cy="-10.5" r="3.8" class="ico2-seat"/>
+        </g>
+      </svg>
+    </div>
+
+  </div><!-- /logo-section 1 -->
+
+  <hr class="divider">
+
+  <!-- ════════════════════════════════════
+       LOGO 2 — Typographic
+  ════════════════════════════════════ -->
+  <div class="logo-section">
+    <div class="logo-section-header">
+      <span class="logo-num">02.</span>
+      <span class="logo-title">Typographic Logo</span>
+      <span class="logo-desc">DM Sans label · Gold diamond ornament · Cormorant Garamond italic hero · No icon</span>
+    </div>
+
+    <div class="preview-grid">
+
+      <!-- Light -->
+      <div class="preview-cell preview-cell--light">
+        <span class="cell-label">White background</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 86" class="logo-v2" role="img" aria-label="TribeTable">
+          <defs><style>
+            @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,300&family=DM+Sans:wght@500&display=swap');
+            .l2-label { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.32em; text-anchor: middle; fill: #B8622A; }
+            .l2-hero  { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 46px; font-weight: 300; font-style: italic; text-anchor: middle; fill: #2A1608; }
+            .l2-rule  { stroke: #D0C4B0; stroke-width: 0.75; fill: none; }
+            .l2-diam  { fill: #D4A84B; }
+          </style></defs>
+          <text x="110" y="22" class="l2-label">TRIBE</text>
+          <line x1="18" y1="33" x2="103" y2="33" class="l2-rule"/>
+          <rect x="107" y="30" width="6" height="6" class="l2-diam" transform="rotate(45 110 33)"/>
+          <line x1="117" y1="33" x2="202" y2="33" class="l2-rule"/>
+          <text x="110" y="74" class="l2-hero">Table</text>
+        </svg>
+      </div>
+
+      <!-- Dark -->
+      <div class="preview-cell preview-cell--dark">
+        <span class="cell-label">Dark background</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 86" class="logo-v2" role="img" aria-label="TribeTable">
+          <defs><style>
+            .l2d-label { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.32em; text-anchor: middle; fill: #D4884E; }
+            .l2d-hero  { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 46px; font-weight: 300; font-style: italic; text-anchor: middle; fill: #F7F0E6; }
+            .l2d-rule  { stroke: rgba(255,255,255,0.18); stroke-width: 0.75; fill: none; }
+            .l2d-diam  { fill: #D4A84B; }
+          </style></defs>
+          <text x="110" y="22" class="l2d-label">TRIBE</text>
+          <line x1="18" y1="33" x2="103" y2="33" class="l2d-rule"/>
+          <rect x="107" y="30" width="6" height="6" class="l2d-diam" transform="rotate(45 110 33)"/>
+          <line x1="117" y1="33" x2="202" y2="33" class="l2d-rule"/>
+          <text x="110" y="74" class="l2d-hero">Table</text>
+        </svg>
+      </div>
+
+      <!-- Parchment -->
+      <div class="preview-cell preview-cell--light-alt">
+        <span class="cell-label">Parchment background</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 86" class="logo-v2" role="img" aria-label="TribeTable">
+          <defs><style>
+            .l2p-label { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.32em; text-anchor: middle; fill: #B8622A; }
+            .l2p-hero  { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 46px; font-weight: 300; font-style: italic; text-anchor: middle; fill: #2A1608; }
+            .l2p-rule  { stroke: #C8B89A; stroke-width: 0.75; fill: none; }
+            .l2p-diam  { fill: #D4A84B; }
+          </style></defs>
+          <text x="110" y="22" class="l2p-label">TRIBE</text>
+          <line x1="18" y1="33" x2="103" y2="33" class="l2p-rule"/>
+          <rect x="107" y="30" width="6" height="6" class="l2p-diam" transform="rotate(45 110 33)"/>
+          <line x1="117" y1="33" x2="202" y2="33" class="l2p-rule"/>
+          <text x="110" y="74" class="l2p-hero">Table</text>
+        </svg>
+      </div>
+
+      <!-- Mid-dark -->
+      <div class="preview-cell preview-cell--mid">
+        <span class="cell-label">Mid-dark background</span>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 86" class="logo-v2" role="img" aria-label="TribeTable">
+          <defs><style>
+            .l2m-label { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.32em; text-anchor: middle; fill: #D4884E; }
+            .l2m-hero  { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 46px; font-weight: 300; font-style: italic; text-anchor: middle; fill: #F7F0E6; }
+            .l2m-rule  { stroke: rgba(255,255,255,0.14); stroke-width: 0.75; fill: none; }
+            .l2m-diam  { fill: #D4A84B; }
+          </style></defs>
+          <text x="110" y="22" class="l2m-label">TRIBE</text>
+          <line x1="18" y1="33" x2="103" y2="33" class="l2m-rule"/>
+          <rect x="107" y="30" width="6" height="6" class="l2m-diam" transform="rotate(45 110 33)"/>
+          <line x1="117" y1="33" x2="202" y2="33" class="l2m-rule"/>
+          <text x="110" y="74" class="l2m-hero">Table</text>
+        </svg>
+      </div>
+
+    </div><!-- /preview-grid -->
+
+    <!-- Size variants -->
+    <div class="sizes-row" style="justify-content: flex-start; align-items: flex-end;">
+      <span class="sizes-label" style="align-self:center">Scale</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 86" width="176" height="69" role="presentation">
+        <defs><style>
+          .l2sz1-l { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.32em; text-anchor: middle; fill: #B8622A; }
+          .l2sz1-h { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 46px; font-weight: 300; font-style: italic; text-anchor: middle; fill: #2A1608; }
+          .l2sz1-r { stroke: #D0C4B0; stroke-width: 0.75; fill: none; }
+        </style></defs>
+        <text x="110" y="22" class="l2sz1-l">TRIBE</text>
+        <line x1="18" y1="33" x2="103" y2="33" class="l2sz1-r"/>
+        <rect x="107" y="30" width="6" height="6" fill="#D4A84B" transform="rotate(45 110 33)"/>
+        <line x1="117" y1="33" x2="202" y2="33" class="l2sz1-r"/>
+        <text x="110" y="74" class="l2sz1-h">Table</text>
+      </svg>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 86" width="110" height="43" role="presentation">
+        <defs><style>
+          .l2sz2-l { font-family: 'DM Sans', system-ui, sans-serif; font-size: 10.5px; font-weight: 500; letter-spacing: 0.32em; text-anchor: middle; fill: #B8622A; }
+          .l2sz2-h { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 46px; font-weight: 300; font-style: italic; text-anchor: middle; fill: #2A1608; }
+          .l2sz2-r { stroke: #D0C4B0; stroke-width: 0.75; fill: none; }
+        </style></defs>
+        <text x="110" y="22" class="l2sz2-l">TRIBE</text>
+        <line x1="18" y1="33" x2="103" y2="33" class="l2sz2-r"/>
+        <rect x="107" y="30" width="6" height="6" fill="#D4A84B" transform="rotate(45 110 33)"/>
+        <line x1="117" y1="33" x2="202" y2="33" class="l2sz2-r"/>
+        <text x="110" y="74" class="l2sz2-h">Table</text>
+      </svg>
+    </div>
+
+  </div><!-- /logo-section 2 -->
+
+  <!-- ── Design notes ── -->
+  <div class="notes">
+    <div class="note-card">
+      <p class="note-title">Logo 01 — Mark + Wordmark</p>
+      <p class="note-body">
+        <strong>Icon:</strong> Top-down view of a gathering table — gold circle (the table) with six terracotta dots (people seated around it). Clean hexagonal symmetry, scalable to favicon size.<br><br>
+        <strong>Wordmark:</strong> "Tribe" in Cormorant Garamond, the second "T" (of Table) rendered in gold to suggest the brand split without interrupting the word. Subtag "Dubai Meetups" in light Cormorant.
+      </p>
+    </div>
+    <div class="note-card">
+      <p class="note-title">Logo 02 — Typographic</p>
+      <p class="note-body">
+        <strong>Editorial stack:</strong> "TRIBE" in tracked DM Sans capitals (terracotta) above a thin horizontal rule with a gold diamond ornament at centre. "Table" in large Cormorant Garamond italic below — a magazine masthead quality.<br><br>
+        <strong>Use case:</strong> Works best at medium–large sizes (headers, merchandise, signage). The italic "Table" makes it immediately distinctive.
+      </p>
+    </div>
+  </div>
+
+</body>
+</html>

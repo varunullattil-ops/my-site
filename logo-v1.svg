@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 268 64" role="img" aria-label="TribeTable">
+  <title>TribeTable</title>
+  <defs>
+    <style><![CDATA[
+      @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400&display=swap');
+
+      .tt-ring   { fill: none; stroke: #D9C9B2; stroke-width: 0.8; }
+      .tt-table  { fill: #D4A84B; }
+      .tt-seat   { fill: #B8622A; }
+      .tt-word   { font-family: 'Cormorant Garamond', Georgia, serif;
+                   font-size: 30px; font-weight: 400; }
+      .tt-main   { fill: #2A1608; }
+      .tt-gold   { fill: #D4A84B; }
+      .tt-sub    { font-family: 'Cormorant Garamond', Georgia, serif;
+                   font-size: 10px; font-weight: 400; letter-spacing: 0.22em;
+                   fill: #8C7358; }
+
+      /* Dark background variant — add class="on-dark" to <svg> */
+      .on-dark .tt-ring  { stroke: rgba(255,255,255,0.12); }
+      .on-dark .tt-main  { fill: #F7F0E6; }
+      .on-dark .tt-sub   { fill: rgba(247,240,230,0.45); }
+    ]]></style>
+  </defs>
+
+  <!-- ── Mark: top-down gathering table ── -->
+  <g transform="translate(32,32)">
+    <!-- Outer decorative ring -->
+    <circle r="28" class="tt-ring"/>
+    <!-- Table surface -->
+    <circle r="11.5" class="tt-table"/>
+    <!-- Inner table edge -->
+    <circle r="11.5" fill="none" stroke="#C8881A" stroke-width="0.5"/>
+    <!-- 6 seats at radius 21, evenly spaced (hexagonal) -->
+    <circle cx="0"      cy="-21"   r="3.6" class="tt-seat"/>
+    <circle cx="18.19"  cy="-10.5" r="3.6" class="tt-seat"/>
+    <circle cx="18.19"  cy="10.5"  r="3.6" class="tt-seat"/>
+    <circle cx="0"      cy="21"    r="3.6" class="tt-seat"/>
+    <circle cx="-18.19" cy="10.5"  r="3.6" class="tt-seat"/>
+    <circle cx="-18.19" cy="-10.5" r="3.6" class="tt-seat"/>
+  </g>
+
+  <!-- ── Wordmark ── -->
+  <!-- "Tribe" then gold "T" then "able" = TribeTable -->
+  <text x="78" y="41" class="tt-word tt-main">Tribe<tspan class="tt-gold">T</tspan>able</text>
+  <!-- Tagline / descriptor -->
+  <text x="79" y="55" class="tt-sub tt-main">DUBAI MEETUPS</text>
+</svg>
